@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RechercheService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">HotelServices - TP1</a> &gt; <a href="index.source.html" class="el_package">ma.est.hotelservices.service</a> &gt; <span class="el_source">RechercheService.java</span></div><h1>RechercheService.java</h1><pre class="source lang-java linenums">
+package ma.est.hotelservices.service;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import ma.est.hotelservices.modele.Chambre;
+import ma.est.hotelservices.modele.Demande;
+import ma.est.hotelservices.modele.Reservation;
+
+/** Recherche les chambres qui satisfont une demande. */
+<span class="fc" id="L12">public class RechercheService {</span>
+
+    public List&lt;Chambre&gt; rechercher(List&lt;Chambre&gt; chambres, Demande demande,
+                                    List&lt;Reservation&gt; reservations,
+                                    DisponibiliteService disponibiliteService) {
+<span class="fc" id="L17">        List&lt;Chambre&gt; resultat = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L18" title="All 4 branches covered.">        if (chambres == null || disponibiliteService == null) {</span>
+<span class="fc" id="L19">            return resultat;</span>
+        }
+
+<span class="pc bpc" id="L22" title="2 of 4 branches missed.">        if (demande == null || !demande.datesValides()) {</span>
+<span class="nc" id="L23">            return resultat;</span>
+        }
+
+        // Ce commentaire pédagogique volontairement long permet d'observer une règle de longueur de ligne dans le rapport Checkstyle sans modifier le comportement du service.
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        for (Chambre chambre : chambres) {</span>
+<span class="fc bfc" id="L28" title="All 2 branches covered.">            if (disponibiliteService.disponible(chambre, demande, reservations))</span>
+<span class="fc" id="L29">                resultat.add(chambre);</span>
+<span class="fc" id="L30">        }</span>
+<span class="fc" id="L31">        return resultat;</span>
+    }
+
+    public int convertirCapacite(String texte) {
+        try {
+<span class="fc" id="L36">            return Integer.parseInt(texte);</span>
+<span class="fc" id="L37">        } catch (NumberFormatException e) {</span>
+<span class="fc" id="L38">            e.printStackTrace();</span>
+<span class="fc" id="L39">            return 0;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

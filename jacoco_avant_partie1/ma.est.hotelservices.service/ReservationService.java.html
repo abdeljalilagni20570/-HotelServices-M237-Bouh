@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReservationService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">HotelServices - TP1</a> &gt; <a href="index.source.html" class="el_package">ma.est.hotelservices.service</a> &gt; <span class="el_source">ReservationService.java</span></div><h1>ReservationService.java</h1><pre class="source lang-java linenums">package ma.est.hotelservices.service;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import ma.est.hotelservices.modele.Chambre;
+import ma.est.hotelservices.modele.Demande;
+import ma.est.hotelservices.modele.Reservation;
+import ma.est.hotelservices.modele.StatutReservation;
+
+/** Gère les réservations dans une liste locale et isolée. */
+public class ReservationService {
+<span class="fc" id="L13">    private final List&lt;Reservation&gt; reservations = new ArrayList&lt;&gt;();</span>
+    private final DisponibiliteService disponibiliteService;
+    private final NotificationService notificationService;
+<span class="fc" id="L16">    private int prochainNumero = 1;</span>
+
+    public ReservationService(DisponibiliteService disponibiliteService,
+<span class="fc" id="L19">                              NotificationService notificationService) {</span>
+<span class="fc" id="L20">        this.disponibiliteService = disponibiliteService;</span>
+<span class="fc" id="L21">        this.notificationService = notificationService;</span>
+<span class="fc" id="L22">    }</span>
+
+    public Reservation reserver(Chambre chambre, Demande demande, String idClient) {
+<span class="fc bfc" id="L25" title="All 4 branches covered.">        if (idClient == null || idClient.isBlank()) {</span>
+<span class="fc" id="L26">            throw new IllegalArgumentException(&quot;Le client générique est obligatoire.&quot;);</span>
+        }
+<span class="fc bfc" id="L28" title="All 2 branches covered.">        if (!disponibiliteService.disponible(chambre, demande, reservations)) {</span>
+<span class="fc" id="L29">            return null;</span>
+        }
+
+<span class="fc" id="L32">        String id = String.format(&quot;R%02d&quot;, prochainNumero);</span>
+<span class="fc" id="L33">        prochainNumero++;</span>
+<span class="fc" id="L34">        Reservation reservation = new Reservation(id, idClient, chambre.getNumero(),</span>
+<span class="fc" id="L35">                demande.getArrivee(), demande.getDepart());</span>
+<span class="fc" id="L36">        reservations.add(reservation);</span>
+<span class="fc" id="L37">        notificationService.simuler(idClient, &quot;Réservation confirmée : &quot; + id);</span>
+<span class="fc" id="L38">        return reservation;</span>
+    }
+
+    public Reservation consulter(String idReservation, String idActeur,
+                                 boolean reception) {
+<span class="fc" id="L43">        Reservation reservation = trouver(idReservation);</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (reservation == null) {</span>
+<span class="fc" id="L45">            return null;</span>
+        }
+<span class="fc bfc" id="L47" title="All 4 branches covered.">        if (!reception &amp;&amp; !reservation.appartientA(idActeur)) {</span>
+<span class="fc" id="L48">            return null;</span>
+        }
+<span class="fc" id="L50">        return reservation;</span>
+    }
+
+    public boolean annuler(String idReservation, String idActeur, boolean reception) {
+<span class="fc" id="L54">        Reservation reservation = trouver(idReservation);</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (reservation == null) {</span>
+<span class="fc" id="L56">            return false;</span>
+        }
+<span class="fc bfc" id="L58" title="All 4 branches covered.">        if (!reception &amp;&amp; !reservation.appartientA(idActeur)) {</span>
+<span class="fc" id="L59">            return false;</span>
+        }
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        if (reservation.getStatut() == StatutReservation.ANNULEE) {</span>
+<span class="fc" id="L62">            return false;</span>
+        }
+
+<span class="fc" id="L65">        reservation.annuler();</span>
+<span class="fc" id="L66">        notificationService.simuler(idActeur, &quot;Réservation annulée : &quot; + idReservation);</span>
+<span class="fc" id="L67">        return true;</span>
+    }
+
+    public List&lt;Reservation&gt; getReservations() {
+<span class="fc" id="L71">        return Collections.unmodifiableList(reservations);</span>
+    }
+
+    private Reservation trouver(String idReservation) {
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        if (reservations.size() == 0) {</span>
+<span class="fc" id="L76">            return null;</span>
+        }
+<span class="fc bfc" id="L78" title="All 2 branches covered.">        for (Reservation reservation : reservations) {</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">            if (reservation.getId() == idReservation) {</span>
+<span class="fc" id="L80">                return reservation;</span>
+            }
+<span class="fc" id="L82">        }</span>
+<span class="fc" id="L83">        return null;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

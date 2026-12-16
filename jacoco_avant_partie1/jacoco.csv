@@ -1,0 +1,10 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+HotelServices - TP1,ma.est.hotelservices.modele,Chambre,0,15,0,0,0,6,0,3,0,3
+HotelServices - TP1,ma.est.hotelservices.modele,Notification,3,12,0,0,1,5,1,2,1,2
+HotelServices - TP1,ma.est.hotelservices.modele,StatutReservation,0,15,0,0,0,3,0,1,0,1
+HotelServices - TP1,ma.est.hotelservices.modele,Demande,0,37,0,6,0,9,0,8,0,5
+HotelServices - TP1,ma.est.hotelservices.modele,Reservation,8,74,1,7,3,21,3,12,2,9
+HotelServices - TP1,ma.est.hotelservices.service,DisponibiliteService,0,48,0,16,0,16,0,10,0,2
+HotelServices - TP1,ma.est.hotelservices.service,ReservationService,0,159,0,26,0,41,0,19,0,6
+HotelServices - TP1,ma.est.hotelservices.service,NotificationService,0,27,0,0,0,6,0,3,0,3
+HotelServices - TP1,ma.est.hotelservices.service,RechercheService,2,49,2,10,1,14,2,7,0,3

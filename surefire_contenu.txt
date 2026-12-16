@@ -1,0 +1,60 @@
+﻿===== ma.est.hotelservices.modele.DemandeTest.txt =====
+-------------------------------------------------------------------------------
+Test set: ma.est.hotelservices.modele.DemandeTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.516 s -- in ma.est.hotelservices.modele.DemandeTest
+
+===== ma.est.hotelservices.service.DisponibiliteServiceTest.txt =====
+-------------------------------------------------------------------------------
+Test set: ma.est.hotelservices.service.DisponibiliteServiceTest
+-------------------------------------------------------------------------------
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.884 s -- in ma.est.hotelservices.service.DisponibiliteServiceTest
+
+===== ma.est.hotelservices.service.HotelServicesSystemTest.txt =====
+-------------------------------------------------------------------------------
+Test set: ma.est.hotelservices.service.HotelServicesSystemTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.264 s -- in ma.est.hotelservices.service.HotelServicesSystemTest
+
+===== ma.est.hotelservices.service.NotificationServiceTest.txt =====
+-------------------------------------------------------------------------------
+Test set: ma.est.hotelservices.service.NotificationServiceTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in ma.est.hotelservices.service.NotificationServiceTest
+
+===== ma.est.hotelservices.service.RechercheIntegrationTest.txt =====
+-------------------------------------------------------------------------------
+Test set: ma.est.hotelservices.service.RechercheIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in ma.est.hotelservices.service.RechercheIntegrationTest
+
+===== ma.est.hotelservices.service.RechercheServiceTest.txt =====
+-------------------------------------------------------------------------------
+Test set: ma.est.hotelservices.service.RechercheServiceTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in ma.est.hotelservices.service.RechercheServiceTest
+
+===== ma.est.hotelservices.service.RechercheServiceTestIsole.txt =====
+-------------------------------------------------------------------------------
+Test set: ma.est.hotelservices.service.RechercheServiceTestIsole
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.359 s -- in ma.est.hotelservices.service.RechercheServiceTestIsole
+
+===== ma.est.hotelservices.service.ReservationIntegrationTest.txt =====
+-------------------------------------------------------------------------------
+Test set: ma.est.hotelservices.service.ReservationIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in ma.est.hotelservices.service.ReservationIntegrationTest
+
+===== ma.est.hotelservices.service.ReservationServiceTest.txt =====
+-------------------------------------------------------------------------------
+Test set: ma.est.hotelservices.service.ReservationServiceTest
+-------------------------------------------------------------------------------
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.192 s -- in ma.est.hotelservices.service.ReservationServiceTest
+
+===== ma.est.hotelservices.service.ReservationServiceTestIsole.txt =====
+-------------------------------------------------------------------------------
+Test set: ma.est.hotelservices.service.ReservationServiceTestIsole
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.293 s -- in ma.est.hotelservices.service.ReservationServiceTestIsole
+

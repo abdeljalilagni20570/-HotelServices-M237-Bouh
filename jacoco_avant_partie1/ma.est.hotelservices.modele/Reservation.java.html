@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Reservation.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">HotelServices - TP1</a> &gt; <a href="index.source.html" class="el_package">ma.est.hotelservices.modele</a> &gt; <span class="el_source">Reservation.java</span></div><h1>Reservation.java</h1><pre class="source lang-java linenums">package ma.est.hotelservices.modele;
+
+import java.time.LocalDate;
+
+/** Une réservation conservée uniquement en mémoire. */
+public class Reservation {
+    private final String id;
+    private final String idClient;
+    private final String numeroChambre;
+    private final LocalDate arrivee;
+    private final LocalDate depart;
+    private StatutReservation statut;
+
+    public Reservation(String id, String idClient, String numeroChambre,
+<span class="fc" id="L15">                       LocalDate arrivee, LocalDate depart) {</span>
+<span class="fc" id="L16">        this.id = id;</span>
+<span class="fc" id="L17">        this.idClient = idClient;</span>
+<span class="fc" id="L18">        this.numeroChambre = numeroChambre;</span>
+<span class="fc" id="L19">        this.arrivee = arrivee;</span>
+<span class="fc" id="L20">        this.depart = depart;</span>
+<span class="fc" id="L21">        this.statut = StatutReservation.CONFIRMEE;</span>
+<span class="fc" id="L22">    }</span>
+
+    public String getId() {
+<span class="fc" id="L25">        return id;</span>
+    }
+
+    public String getIdClient() {
+<span class="fc" id="L29">        return idClient;</span>
+    }
+
+    public String getNumeroChambre() {
+<span class="fc" id="L33">        return numeroChambre;</span>
+    }
+
+    public LocalDate getArrivee() {
+<span class="nc" id="L37">        return arrivee;</span>
+    }
+
+    public LocalDate getDepart() {
+<span class="nc" id="L41">        return depart;</span>
+    }
+
+    public StatutReservation getStatut() {
+<span class="fc" id="L45">        return statut;</span>
+    }
+
+    public void annuler() {
+<span class="fc" id="L49">        this.statut = StatutReservation.ANNULEE;</span>
+<span class="fc" id="L50">    }</span>
+
+    public boolean appartientA(String idClient) {
+<span class="fc" id="L53">        return this.idClient.equals(idClient);</span>
+    }
+
+    /** Les intervalles utilisés sont de la forme [arrivée, départ[. */
+    public boolean chevauche(Demande demande) {
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        return arrivee.isBefore(demande.getDepart())</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">                &amp;&amp; demande.getArrivee().isBefore(depart);</span>
+    }
+
+    public boolean estEnConflit(Chambre chambre, Demande demande) {
+<span class="pc bpc" id="L63" title="1 of 2 branches missed.">        if (statut == StatutReservation.ANNULEE) {</span>
+<span class="nc" id="L64">            return false;</span>
+        }
+<span class="fc bfc" id="L66" title="All 2 branches covered.">        if (!numeroChambre.equals(chambre.getNumero())) {</span>
+<span class="fc" id="L67">            return false;</span>
+        }
+<span class="fc" id="L69">        return chevauche(demande);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
